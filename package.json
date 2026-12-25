@@ -1,0 +1,1 @@
+{"description":"QueueMender x ShelfLife — durable job ledger for safe agentic side effects, demoed on food-bank expiry allocation. Zero dependencies.","license":"MIT","name":"queuemender-shelflife","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node tests/test_queuemender.mjs"},"type":"module","version":"1.0.0"}

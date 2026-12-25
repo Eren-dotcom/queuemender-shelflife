@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueMender × ShelfLife — safe side effects for agents</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="QueueMender logo" width="52" height="52">
+  <div>
+    <h1>QueueMender <span>× ShelfLife</span></h1>
+    <p class="sub">A durable job ledger that makes agentic side effects safe:
+    idempotency keys, human approval before anything irreversible,
+    deterministic retries, append-only audit, one-click rollback.
+    ShelfLife is the demo adapter: food-bank expiry allocation that never
+    double-allocates a lot and never serves an allergen.</p>
+    <p class="honest" id="storageNote">Local demo — data lives in this browser's localStorage. Sample lots/requests. No server, no network calls.</p>
+  </div>
+</header>
+
+<section class="cards" id="stats"></section>
+
+<section class="panel">
+  <h2>Try the failure modes</h2>
+  <div class="row">
+    <button id="btnEnqueue">1 · Enqueue allocation job</button>
+    <button id="btnDup">2 · Duplicate webhook demo</button>
+    <button id="btnCrash">3 · Crash + rollback demo</button>
+    <button id="btnSelfTest">Run in-app self-test</button>
+    <button id="btnReset" class="ghost">Reset sample data</button>
+  </div>
+  <p class="hint">Flow: enqueue → approve in the ledger below (side effects never run unapproved) → run.
+  Duplicate webhook sends the same idempotency key twice — watch one job survive.
+  Crash demo applies allocations then "dies" — snapshot rollback leaves zero partial state, job is retry-scheduled.</p>
+  <div id="log" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>Job ledger <span class="tag">durable · localStorage</span></h2>
+  <div id="jobs"></div>
+</section>
+
+<div class="grid">
+  <section class="panel">
+    <h2>ShelfLife lots <span class="tag">sample data</span></h2>
+    <div id="lots"></div>
+  </section>
+  <section class="panel">
+    <h2>Household requests <span class="tag">sample data</span></h2>
+    <div id="requests"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Allocations</h2>
+  <div id="allocations"></div>
+</section>
+
+<section class="panel">
+  <h2>Audit trail <span class="tag">append-only · hash-chained checksum (FNV-1a, not cryptographic)</span></h2>
+  <p class="hint" id="auditStatus"></p>
+  <div id="audit"></div>
+</section>
+
+<footer>
+  <p>QueueMender engine + thin ShelfLife adapter (<code>plan / apply / compensate</code>) —
+  swap the adapter, keep the safety. Built for Agentic Product (Unstop).</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
